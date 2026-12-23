@@ -289,3 +289,11 @@ html[data-lang="en"] .de{display:none}
   .hero2 h1{margin-right:-.16em}
 }
 .aboutx-p img{object-position:50% 30%}
+/* Einblenden beim Laden und Scrollen (Klassen setzt js/site.js) */
+.rv{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,transform}
+.rv-up{transform:translateY(34px)}.rv-down{transform:translateY(-34px)}
+.rv-left{transform:translateX(-44px)}.rv-right{transform:translateX(44px)}
+.rv.in{opacity:1;transform:none}
+.legal-page{overflow-wrap:anywhere}
+body{overflow-x:clip}
+@media (max-width:760px){.page-hero h1{font-size:26px;letter-spacing:.12em;hyphens:auto;overflow-wrap:anywhere}}
