@@ -42,3 +42,38 @@
   t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur){cur=i;mark()}},{passive:true});
   mark();
 })();
+// Sanftes Einblenden beim Laden und Scrollen
+(function(){
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still||!('IntersectionObserver' in window)) return;
+  var plan=[
+    ['.hero2 h1','down',0],['.hero2 .tag','up',300],['.hero2 .script','fade',600],['.hero2 .down','fade',900],
+    ['.page-hero .eyebrow','down',0],['.page-hero h1','down',100],['.page-hero .script','fade',400],
+    ['.wash .statement','fade',0],['.about .kick, .about .ttl','up',0],['.about .prose','up',150],
+    ['.cards > .kick, .cards > .ttl','up',0],['.card','up','s'],
+    ['.split-l','left',0],['.feat','up','s'],
+    ['.aboutx-t','left',0],['.aboutx-p','right',150],
+    ['.steps h2','up',0],['.steps li','up','s'],
+    ['.voices h2','fade',0],['.voices .slider','fade',200],
+    ['.cta2 > *','up','s'],['.cta','up',0],
+    ['.why > *','up','s'],['.me','up',0],['.terms','up',0],['.bio-photo','left',0],['.bio-text','right',150],
+    ['.facts','up',0],['.probe','up',0],['.contact > *','up','s'],['.next','up',0]
+  ];
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target; io.unobserve(el); el.classList.add('in');
+      var wait=(parseInt(el.dataset.rvDelay,10)||0)+1100;
+      setTimeout(function(){el.classList.remove('rv','rv-up','rv-down','rv-left','rv-right','rv-fade','in'); el.style.transitionDelay=''},wait);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  plan.forEach(function(p){
+    var list=document.querySelectorAll(p[0]);
+    Array.prototype.forEach.call(list,function(el,i){
+      if(el.classList.contains('rv')||getComputedStyle(el).display==='none') return;
+      var d=p[2]==='s'?Math.min(i,5)*130:p[2];
+      el.dataset.rvDelay=d; el.style.transitionDelay=d+'ms';
+      el.classList.add('rv','rv-'+p[1]); io.observe(el);
+    });
+  });
+})();
