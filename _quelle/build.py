@@ -44,7 +44,7 @@ META = {
   "sachbuecher": ("Nonfiction Book Ghostwriter for Experts | Alexandra Laurenz",
             "Nonfiction ghostwriting for entrepreneurs, executives, coaches and consultants. Your expertise, in your voice. From €7,000. Free introductory call."),
   "leseproben": ("Writing Samples – Memoir & Nonfiction | Alexandra Laurenz",
-            "Read how Alexandra Laurenz writes: excerpts from a life story, a narrative work and a nonfiction book (in the German original)."),
+            "Read how Alexandra Laurenz writes: excerpts from a life story, a narrative work and a nonfiction book, translated from the German original."),
   "kontakt": ("Contact – Free Introductory Call | Alexandra Laurenz",
             "Tell me about your book idea. The first introductory call is free and without obligation."),
   "impressum": ("Legal Notice | Alexandra Laurenz", "Legal notice for the website of Alexandra Laurenz, author and ghostwriter."),
