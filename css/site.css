@@ -331,3 +331,8 @@ body{overflow-x:clip}
 .hero2 h1 .tag{display:block;font-family:var(--sans);font-size:clamp(11px,1.05vw,15px);letter-spacing:.24em;line-height:1.6;margin:22px 0 0;white-space:normal;color:#d9d3ca}
 .hero2 h1 .tag span{display:inline;white-space:normal}
 @media (max-width:760px){.hero2 h1 .tag{line-height:1.9;letter-spacing:.18em}}
+
+/* Kopfbild als Halbfigur: etwas herangeholt und nach oben geschoben, damit Kopf und Oberkörper im Kopfbereich liegen */
+@media (min-width:761px){.hero2{background-size:auto 128vh;background-position:right -32vh}}
+@media (min-width:761px) and (max-aspect-ratio:13/10){.hero2{background-position:88% -32vh}}
+@media (max-width:760px){.hero2-ph{background-size:auto 170%;background-position:91% 60%}}
