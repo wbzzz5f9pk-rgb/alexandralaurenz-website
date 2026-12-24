@@ -332,7 +332,6 @@ body{overflow-x:clip}
 .hero2 h1 .tag span{display:inline;white-space:normal}
 @media (max-width:760px){.hero2 h1 .tag{line-height:1.9;letter-spacing:.18em}}
 
-/* Kopfbild als Halbfigur: herangeholt; der Kopf sitzt immer knapp unter der Linie des Menüs und im rechten Viertel, unabhängig von der Fenstergröße */
-@media (min-width:761px){.hero2{background-size:auto 165vh;background-position:right min(0px, calc(25vw - 61.6vh)) top calc(92px - 56.1vh)}}
-@media (min-width:761px) and (max-width:1020px){.hero2{background-position:right min(0px, calc(25vw - 61.6vh)) top calc(140px - 56.1vh)}}
-@media (max-width:760px){.hero2-ph{background-size:auto 170%;background-position:91% 60%}}
+/* Kopfbild (Nahaufnahme): füllt den Kopfbereich; in schmalen Fenstern rückt die Person nach rechts, damit sie nicht hinter dem Namen liegt */
+@media (min-width:761px){.hero2{background-color:#262625;background-size:cover;background-position:right min(0px, calc(27vw - 37.3vh)) top}}
+@media (min-width:761px) and (max-width:1020px){.hero2{background-position:right min(0px, calc(27vw - 37.3vh)) top max(0px, calc(150px - 12vh))}}
