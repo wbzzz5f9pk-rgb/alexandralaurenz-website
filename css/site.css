@@ -326,3 +326,8 @@ body{overflow-x:clip}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 20px;font-size:17px;line-height:1.7;max-width:34em}
 @media (max-width:760px){.faq{grid-template-columns:1fr}}
+
+/* Unterzeile gehört zur Hauptüberschrift der Startseite, sieht aber aus wie zuvor */
+.hero2 h1 .tag{display:block;font-family:var(--sans);font-size:clamp(11px,1.05vw,15px);letter-spacing:.24em;line-height:1.6;margin:22px 0 0;white-space:normal;color:#d9d3ca}
+.hero2 h1 .tag span{display:inline;white-space:normal}
+@media (max-width:760px){.hero2 h1 .tag{line-height:1.9;letter-spacing:.18em}}
