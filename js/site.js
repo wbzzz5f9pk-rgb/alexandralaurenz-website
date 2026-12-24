@@ -44,7 +44,7 @@
     ['.steps h2','up',0],['.steps li','up','s'],
     ['.voices h2','fade',0],['.voices .slider','fade',200],
     ['.cta2 > *','up','s'],['.cta','up',0],
-    ['.why > *','up','s'],['.me','up',0],['.terms','up',0],['.bio-photo','left',0],['.bio-text','right',150],
+    ['.why > *','up','s'],['.faq > *','up','s'],['.me','up',0],['.terms','up',0],['.bio-photo','left',0],['.bio-text','right',150],
     ['.facts','up',0],['.probe','up',0],['.contact > *','up','s'],['.next','up',0]
   ];
   var io=new IntersectionObserver(function(es){
