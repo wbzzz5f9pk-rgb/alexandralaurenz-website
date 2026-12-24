@@ -307,3 +307,10 @@ body{overflow-x:clip}
 .cta .cta-sub{font-family:var(--sans);font-size:17px;color:var(--ink);margin-top:18px}
 .page-hero h1 .eyebrow{display:block;font-family:var(--sans);font-size:14px;letter-spacing:.18em;line-height:1.6;color:#cfc8bf;margin-bottom:14px}
 .page-hero h1:has(.eyebrow){margin-top:0}
+
+/* Kopfbild bleibt stehen, während die Seite darüber hinwegläuft; Leitsatz einzeilig am unteren Rand */
+@media (min-width:761px){.hero2{background-attachment:fixed}}
+.hero2-in{min-height:clamp(360px,56vh,580px);padding-bottom:10px}
+.hero2 .hero2-claim{margin:0;max-width:none;padding:0 0 clamp(34px,5.4vh,64px);text-align:center;font-size:clamp(30px,3.9vw,58px);line-height:1.15;white-space:nowrap;text-shadow:0 2px 22px rgba(0,0,0,.75)}
+.legal-page a{color:var(--head-color)}
+@media (max-width:760px){.hero2-in{min-height:0;padding-bottom:30px}.hero2 .hero2-claim{white-space:normal;font-size:30px;text-wrap:balance}}
