@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://alexandralaurenz.com/de/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/de/ueber-mich</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/ueber-mich"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/about</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/ueber-mich"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/de/biografien</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/biografien"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/biographies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/biografien"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/biographies</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/biografien"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/biographies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/biografien"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/de/sachbuecher</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/sachbuecher"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/nonfiction"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/sachbuecher"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/nonfiction</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/sachbuecher"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/nonfiction"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/sachbuecher"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/de/leseproben</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/leseproben"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/writing-samples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/leseproben"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/writing-samples</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/leseproben"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/writing-samples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/leseproben"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/de/kontakt</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/kontakt"/>
+  </url>
+  <url>
+    <loc>https://alexandralaurenz.com/en/contact</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alexandralaurenz.com/de/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandralaurenz.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandralaurenz.com/de/kontakt"/>
+  </url>
+</urlset>
