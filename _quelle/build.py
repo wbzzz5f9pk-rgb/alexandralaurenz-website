@@ -213,6 +213,7 @@ def build(out, preview):
     if not preview:
         for key in PAGES[1:]:   # alte Adressen aus der Entwurfsphase führen auf die neuen
             open(os.path.join(out, key + ".html"), "w", encoding="utf-8").write(stub(rel("de", key, "root", False), public_url("de", key)))
+        open(os.path.join(out, "CNAME"), "w").write("alexandralaurenz.com\n")   # eigene Adresse für GitHub Pages
         open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
         urls = []
         for key in PAGES:
