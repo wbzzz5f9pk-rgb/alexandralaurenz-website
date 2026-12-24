@@ -4,7 +4,7 @@
 import json, os, re, shutil, sys, datetime
 from bs4 import BeautifulSoup
 
-BASE = "https://alexandralaurenz.com"          # Hauptadresse; .de leitet dorthin weiter
+BASE = "https://alexandralaurenz.com"          # Hauptadresse (international); .de leitet auf /de/ weiter (DACH)
 MAIL = "kontakt@alexandralaurenz.de"
 TODAY = datetime.date(2026, 12, 24).isoformat()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,7 +79,7 @@ def rel(lang, key, where, preview):
     if where == lang:   return s or "./"
     return f"../{lang}/{s}"
 
-def jsonld(lang, key):
+def jsonld(lang, key, faq=None):
     url = public_url(lang, key); title, desc = META[lang][key]
     person = {"@type": "Person", "@id": f"{BASE}/#alexandra-laurenz", "name": "Alexandra Laurenz",
               "jobTitle": "Autorin und Ghostwriterin" if lang == "de" else "Author and ghostwriter",
@@ -107,9 +107,12 @@ def jsonld(lang, key):
                       "areaServed": ["DE", "AT", "CH"] if lang == "de" else "Worldwide",
                       "offers": {"@type": "Offer", "priceCurrency": "EUR", "url": url,
                                  "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "EUR", "minPrice": SERVICE[key]["min"]}}})
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
-def head(lang, key, asset, preview, canonical_lang=None, search_note=None):
+def head(lang, key, asset, preview, canonical_lang=None, search_note=None, faq=None):
     title, desc = META[lang][key]; url = public_url(lang, key); e = lambda t: t.replace("&", "&amp;").replace('"', "&quot;")
     h = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
          f"<title>{e(title)}</title>", f'<meta name="description" content="{e(desc)}">']
@@ -118,7 +121,7 @@ def head(lang, key, asset, preview, canonical_lang=None, search_note=None):
     h += [f'<link rel="canonical" href="{url}">',
           f'<link rel="alternate" hreflang="de" href="{public_url("de", key)}">',
           f'<link rel="alternate" hreflang="en" href="{public_url("en", key)}">',
-          f'<link rel="alternate" hreflang="x-default" href="{public_url("de", key)}">',
+          f'<link rel="alternate" hreflang="x-default" href="{public_url("en", key)}">',
           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Alexandra Laurenz">',
           f'<meta property="og:title" content="{e(title)}">', f'<meta property="og:description" content="{e(desc)}">',
           f'<meta property="og:url" content="{url}">',
@@ -131,7 +134,7 @@ def head(lang, key, asset, preview, canonical_lang=None, search_note=None):
           f'<link rel="preload" href="{asset}fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
           f'<link rel="preload" href="{asset}fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>']
     if key == "index": h.append(f'<link rel="preload" href="{asset}img/hero.webp" as="image" type="image/webp" fetchpriority="high">')
-    h += [f'<link rel="stylesheet" href="{asset}css/site.css">', f'<script type="application/ld+json">{jsonld(lang, key)}</script>']
+    h += [f'<link rel="stylesheet" href="{asset}css/site.css">', f'<script type="application/ld+json">{jsonld(lang, key, faq)}</script>']
     return "\n".join(h)
 
 def render(lang, key, where, preview, search_note=None):
@@ -175,9 +178,10 @@ def render(lang, key, where, preview, search_note=None):
     for el in soup.select("[alt],[aria-label]"):
         for attr in ("alt", "aria-label"):
             if el.get(attr) in table: el[attr] = table[el[attr]]
+    faq = [(d.summary.get_text(" ", strip=True), d.p.get_text(" ", strip=True)) for d in soup.select(".faq details")]
     soup.head.clear()
     out = str(soup)
-    out = out.replace("<head></head>", "<head>\n" + head(lang, key, asset, preview, search_note=search_note) + "\n</head>", 1)
+    out = out.replace("<head></head>", "<head>\n" + head(lang, key, asset, preview, search_note=search_note, faq=faq) + "\n</head>", 1)
     if not out.lower().startswith("<!doctype"): out = "<!DOCTYPE html>\n" + out
     return out
 
@@ -203,8 +207,9 @@ def build(out, preview):
             open(os.path.join(out, lang, name), "w", encoding="utf-8").write(render(lang, key, lang, preview))
     note = ("Vorschau der Autorinnen-Website von Alexandra Laurenz, Ghostwriterin für Biografien und Sachbücher. Getrennte deutsche und englische "
             "Seiten unter de/ und en/, dunkler Kopfbereich mit Porträt, Angebotskarten, Ablauf, Feedback und Kontaktaufruf.")
-    # Die Hauptadresse zeigt die deutsche Startseite; als maßgebliche Adresse ist /de/ angegeben. Keine Weiterleitung nach Sprache.
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(render("de", "index", "root", preview, search_note=note if preview else None))
+    # alexandralaurenz.com ist die internationale Hauptadresse und zeigt die englische Startseite (maßgeblich: /en/).
+    # alexandralaurenz.de wird bei STRATO auf https://alexandralaurenz.com/de/ umgeleitet. In der Vorschau steht vorn die deutsche Fassung.
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(render("de" if preview else "en", "index", "root", preview, search_note=note if preview else None))
     if not preview:
         for key in PAGES[1:]:   # alte Adressen aus der Entwurfsphase führen auf die neuen
             open(os.path.join(out, key + ".html"), "w", encoding="utf-8").write(stub(rel("de", key, "root", False), public_url("de", key)))
@@ -213,7 +218,7 @@ def build(out, preview):
         for key in PAGES:
             if key in NOINDEX: continue
             for lang in ("de", "en"):
-                alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{public_url(l, key)}"/>' for h, l in (("de", "de"), ("en", "en"), ("x-default", "de")))
+                alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{public_url(l, key)}"/>' for h, l in (("de", "de"), ("en", "en"), ("x-default", "en")))
                 urls.append(f"  <url>\n    <loc>{public_url(lang, key)}</loc>\n    <lastmod>{TODAY}</lastmod>{alts}\n  </url>")
         open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
