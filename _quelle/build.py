@@ -57,7 +57,9 @@ CRUMB = {"de": {"index": "Startseite", "ueber-mich": "Über mich", "biografien":
                 "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy"}}
 ATTR_EN = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
            "Fußnavigation": "Footer navigation", "Sprache / Language": "Language", "Angebot": "Services",
-           "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue", "Zum Seitenanfang": "Back to top"}
+           "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue", "Zum Seitenanfang": "Back to top",
+           "Alter handgeschriebener Brief und Schwarz-Weiß-Fotografien auf einem Holztisch": "An old handwritten letter and black-and-white photographs on a wooden table",
+           "Cremefarbenes Buch in einem Bibliotheksregal": "A cream-coloured book on a library shelf"}
 ATTR_DE = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, Autorin und Ghostwriterin, Porträt in Schwarz-Weiß",
            "Sprache / Language": "Sprache", "Weiter / Continue": "Weiter"}
 SERVICE = {
@@ -197,7 +199,7 @@ def build(out, preview):
     out = os.path.join(HERE, out); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     for d in ("css", "js"): shutil.copytree(os.path.join(HERE, d), os.path.join(out, d))
     os.makedirs(os.path.join(out, "img")); os.makedirs(os.path.join(out, "fonts"))
-    for f in ("hero.webp", "portrait.webp", "portrait.jpg", "og.jpg"): shutil.copy(os.path.join(HERE, "img", f), os.path.join(out, "img", f))
+    for f in ("hero.webp", "portrait.webp", "portrait.jpg", "og.jpg", "bio.webp", "sach.webp"): shutil.copy(os.path.join(HERE, "img", f), os.path.join(out, "img", f))
     for f in os.listdir(os.path.join(HERE, "fonts")):
         if f.startswith(("playfair", "jost", "z003")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(out, "fonts", f))
     for lang in ("de", "en"):
