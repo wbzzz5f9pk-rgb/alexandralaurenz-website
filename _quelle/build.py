@@ -57,7 +57,7 @@ CRUMB = {"de": {"index": "Startseite", "ueber-mich": "Über mich", "biografien":
                 "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy"}}
 ATTR_EN = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
            "Fußnavigation": "Footer navigation", "Sprache / Language": "Language", "Angebot": "Services",
-           "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue"}
+           "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue", "Zum Seitenanfang": "Back to top"}
 ATTR_DE = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, Autorin und Ghostwriterin, Porträt in Schwarz-Weiß",
            "Sprache / Language": "Sprache", "Weiter / Continue": "Weiter"}
 SERVICE = {
