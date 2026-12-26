@@ -55,7 +55,7 @@ CRUMB = {"de": {"index": "Startseite", "ueber-mich": "Über mich", "biografien":
                 "leseproben": "Leseproben", "kontakt": "Kontakt", "impressum": "Impressum", "datenschutz": "Datenschutz"},
          "en": {"index": "Home", "ueber-mich": "About", "biografien": "Biographies", "sachbuecher": "Nonfiction",
                 "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy"}}
-ATTR_EN = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
+ATTR_EN = {"Gebundenes Buch mit Lesebändchen auf einem Holztisch": "Hardcover book with a ribbon marker on a wooden table", "Hände halten ein altes Fotoalbum mit Familienfotos": "Hands holding an old album of family photographs", "Biografien in einem Bücherregal": "Biographies on a bookshelf", "Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
            "Alexandra Laurenz mit Notizbuch in einem Café-Garten": "Alexandra Laurenz, author and ghostwriter, holding a notebook in a café garden",
            "Fußnavigation": "Footer navigation", "Sprache / Language": "Language", "Angebot": "Services",
            "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue", "Zum Seitenanfang": "Back to top", "Text aufklappen": "Show full text",
@@ -165,8 +165,9 @@ def render(lang, key, where, preview, search_note=None):
             if key == "index": img["loading"] = "lazy"
     if key in SERVICE:
         hero = soup.select_one(".page-hero"); eb = hero.select_one(".eyebrow"); h1 = hero.h1
-        sp = soup.new_tag("span"); sp["class"] = "eyebrow"; sp.extend(list(eb.contents)); eb.decompose()
-        h1.insert(0, sp); h1.insert(1, " ")
+        if eb:
+            sp = soup.new_tag("span"); sp["class"] = "eyebrow"; sp.extend(list(eb.contents)); eb.decompose()
+            h1.insert(0, sp); h1.insert(1, " ")
     # Sprachwechsel: Link auf dieselbe Unterseite in der anderen Sprache
     box = soup.select_one(".lang")
     if box:
@@ -202,7 +203,7 @@ def build(out, preview):
     out = os.path.join(HERE, out); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     for d in ("css", "js"): shutil.copytree(os.path.join(HERE, d), os.path.join(out, d))
     os.makedirs(os.path.join(out, "img")); os.makedirs(os.path.join(out, "fonts"))
-    for f in ("hero.webp", "portrait.webp", "portrait.jpg", "og.jpg", "bio.webp", "sach.webp"): shutil.copy(os.path.join(HERE, "img", f), os.path.join(out, "img", f))
+    for f in ("hero.webp", "portrait.webp", "portrait.jpg", "og.jpg", "bio.webp", "sach.webp", "bio-1.webp", "bio-2.webp", "bio-3.webp"): shutil.copy(os.path.join(HERE, "img", f), os.path.join(out, "img", f))
     for f in os.listdir(os.path.join(HERE, "icons")): shutil.copy(os.path.join(HERE, "icons", f), os.path.join(out, f))
     for f in os.listdir(os.path.join(HERE, "fonts")):
         if f.startswith(("playfair", "jost", "z003")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(out, "fonts", f))

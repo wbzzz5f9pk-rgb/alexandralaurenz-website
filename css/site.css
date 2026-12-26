@@ -409,3 +409,21 @@ html{scroll-behavior:smooth}
 /* Über mich: langer Text, Porträt bleibt beim Scrollen stehen */
 @media (min-width:761px){.bio{align-items:start}.bio-photo{position:sticky;top:28px}}
 .bio-text p:last-child{font-family:var(--head-font);font-style:italic;font-size:21px;color:var(--head-color);margin-top:1.4em}
+
+/* Biografien: drei Bogenkarten, Ablauf, Preis */
+.cards.tri .cards-grid{grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px);max-width:1180px}
+.cards.tri .card h3{font-size:clamp(17px,1.5vw,21px);letter-spacing:.14em;line-height:1.45;margin:0 0 16px;text-wrap:balance}
+.cards.tri .card p:not(.kick){margin-bottom:16px;font-size:16.5px}
+.cards.tri .card p:last-child{margin-bottom:0}
+.cards.tri .card{padding-bottom:clamp(30px,3.4vw,44px)}
+@media (max-width:900px){.cards.tri .cards-grid{grid-template-columns:1fr;max-width:460px}}
+.terms .terms-kind{margin:18px 0 14px}
+.why p:first-child{font-family:var(--head-font);font-style:italic;font-size:22px;line-height:1.45;color:var(--head-color)}
+
+.why.why-solo{display:block;max-width:46em}
+.why.why-solo p{max-width:none}
+
+.cards.tri .card-ph[src$="bio-1.webp"]{object-position:62% 50%}
+
+.cards.tri .card-ph[src$="bio-2.webp"]{object-position:45% 50%}
+.cards.tri .card-ph[src$="bio-3.webp"]{object-position:36% 50%}
