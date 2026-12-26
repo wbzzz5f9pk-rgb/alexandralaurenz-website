@@ -40,7 +40,7 @@
   var plan=[
     ['.hero2 h1','down',0],['.hero2 .tag','up',300],['.hero2 .script','fade',600],['.hero2 .down','fade',900],
     ['.page-hero > .eyebrow','down',0],['.page-hero h1','down',100],['.page-hero .script','fade',400],
-    ['.wash .statement','fade',0],['.about .fold','up',0],
+    ['.wash .statement','fade',0],['.about .ttl','up',0],['.about .peek','up',150],
     ['.cards > .kick, .cards > .ttl','up',0],['.card','up','s'],
     ['.split-l','left',0],['.feat','up','s'],
     ['.aboutx-t','left',0],['.aboutx-p','right',150],
@@ -67,4 +67,18 @@
       el.classList.add('rv','rv-'+p[1]); io.observe(el);
     });
   });
+})();
+
+// Anlesen und aufklappen: "Was ist ein Ghostwriter?"
+(function(){
+  var box=document.getElementById('gwText'); if(!box) return;
+  var btn=document.querySelector('.peek-btn'); if(!btn) return;
+  box.classList.add('peek-on'); btn.hidden=false;
+  btn.addEventListener('click',function(){
+    var open=box.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+    box.style.maxHeight=open?box.scrollHeight+'px':'';
+    if(!open){var r=box.parentNode.getBoundingClientRect(); if(r.top<0) window.scrollBy({top:r.top-20,behavior:'smooth'})}
+  });
+  window.addEventListener('resize',function(){if(box.classList.contains('open')) box.style.maxHeight=box.scrollHeight+'px'});
 })();
