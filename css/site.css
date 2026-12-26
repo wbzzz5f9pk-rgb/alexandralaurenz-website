@@ -405,3 +405,7 @@ html{scroll-behavior:smooth}
 /* Neues Porträt (Farbe, 4:5) */
 .aboutx-p img,.bio-photo img{object-position:50% 22%}
 .aboutx-p,.bio-photo{background:#e9dfd0}
+
+/* Über mich: langer Text, Porträt bleibt beim Scrollen stehen */
+@media (min-width:761px){.bio{align-items:start}.bio-photo{position:sticky;top:28px}}
+.bio-text p:last-child{font-family:var(--head-font);font-style:italic;font-size:21px;color:var(--head-color);margin-top:1.4em}
