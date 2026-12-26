@@ -138,6 +138,7 @@ def head(lang, key, asset, preview, canonical_lang=None, search_note=None, faq=N
           f'<link rel="preload" href="{asset}fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
           f'<link rel="preload" href="{asset}fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>']
     if key == "index": h.append(f'<link rel="preload" href="{asset}img/hero.webp" as="image" type="image/webp" fetchpriority="high">')
+    h += [f'<link rel="icon" href="{asset}favicon.ico" sizes="48x48">', f'<link rel="icon" type="image/png" sizes="96x96" href="{asset}icon-96.png">', f'<link rel="icon" type="image/png" sizes="192x192" href="{asset}icon-192.png">', f'<link rel="apple-touch-icon" href="{asset}apple-touch-icon.png">']
     h += [f'<link rel="stylesheet" href="{asset}css/site.css">', f'<script type="application/ld+json">{jsonld(lang, key, faq)}</script>']
     return "\n".join(h)
 
@@ -202,6 +203,7 @@ def build(out, preview):
     for d in ("css", "js"): shutil.copytree(os.path.join(HERE, d), os.path.join(out, d))
     os.makedirs(os.path.join(out, "img")); os.makedirs(os.path.join(out, "fonts"))
     for f in ("hero.webp", "portrait.webp", "portrait.jpg", "og.jpg", "bio.webp", "sach.webp"): shutil.copy(os.path.join(HERE, "img", f), os.path.join(out, "img", f))
+    for f in os.listdir(os.path.join(HERE, "icons")): shutil.copy(os.path.join(HERE, "icons", f), os.path.join(out, f))
     for f in os.listdir(os.path.join(HERE, "fonts")):
         if f.startswith(("playfair", "jost", "z003")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(out, "fonts", f))
     for lang in ("de", "en"):
