@@ -56,11 +56,13 @@ CRUMB = {"de": {"index": "Startseite", "ueber-mich": "Über mich", "biografien":
          "en": {"index": "Home", "ueber-mich": "About", "biografien": "Biographies", "sachbuecher": "Nonfiction",
                 "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy"}}
 ATTR_EN = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
+           "Alexandra Laurenz mit Notizbuch in einem Café-Garten": "Alexandra Laurenz, author and ghostwriter, holding a notebook in a café garden",
            "Fußnavigation": "Footer navigation", "Sprache / Language": "Language", "Angebot": "Services",
            "Zurück": "Previous", "Weiter": "Next", "Weiter / Continue": "Continue", "Zum Seitenanfang": "Back to top", "Text aufklappen": "Show full text",
            "Alter handgeschriebener Brief und Schwarz-Weiß-Fotografien auf einem Holztisch": "An old handwritten letter and black-and-white photographs on a wooden table",
            "Cremefarbenes Buch in einem Bibliotheksregal": "A cream-coloured book on a library shelf"}
 ATTR_DE = {"Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, Autorin und Ghostwriterin, Porträt in Schwarz-Weiß",
+           "Alexandra Laurenz mit Notizbuch in einem Café-Garten": "Alexandra Laurenz, Autorin und Ghostwriterin, mit Notizbuch in einem Café-Garten",
            "Sprache / Language": "Sprache", "Weiter / Continue": "Weiter"}
 SERVICE = {
  "biografien": {"de": ("Ghostwriting für Biografien und Lebensgeschichten", "Biografien, Autobiografien, Memoiren, Familiengeschichten und Unternehmerbiografien, im Gespräch erfragt und als Buch geschrieben."),

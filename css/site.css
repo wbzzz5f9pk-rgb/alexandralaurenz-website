@@ -401,3 +401,7 @@ html{scroll-behavior:smooth}
 .peek-btn::before{content:"+"}
 .peek-btn[aria-expanded="true"]{transform:rotate(45deg)}
 .peek-btn:focus-visible{outline:1px solid var(--head-color);outline-offset:2px;border-radius:50%}
+
+/* Neues Porträt (Farbe, 4:5) */
+.aboutx-p img,.bio-photo img{object-position:50% 22%}
+.aboutx-p,.bio-photo{background:#e9dfd0}
