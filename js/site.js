@@ -10,11 +10,14 @@
     items[n].classList.add('on'); cur=n; mark();
   }
   function mark(){Array.prototype.forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===cur)})}
-  function start(){if(still) return; stop(); timer=setInterval(function(){show(cur+1)},5000)}
+  function start(){stop(); timer=setInterval(function(){show(cur+1)},5000)}
   function stop(){if(timer) clearInterval(timer); timer=null}
   Array.prototype.forEach.call(items,function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',(document.documentElement.lang==='en'?'Statement ':'Aussage ')+(i+1));d.addEventListener('click',function(){show(i);start()});dots.appendChild(d)});
   var box=document.getElementById('claims');
-  box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',start);
+  if(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',start)}
+  var x0=null; box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40){show(cur+(dx<0?1:-1)); start()}},{passive:true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden) stop(); else start()});
   mark(); start();
 })();
 // Klientenstimmen: Pfeile, Punkte, Pfeiltasten
@@ -37,7 +40,7 @@
   var plan=[
     ['.hero2 h1','down',0],['.hero2 .tag','up',300],['.hero2 .script','fade',600],['.hero2 .down','fade',900],
     ['.page-hero > .eyebrow','down',0],['.page-hero h1','down',100],['.page-hero .script','fade',400],
-    ['.wash .statement','fade',0],['.about .kick, .about .ttl','up',0],['.about .prose','up',150],
+    ['.wash .statement','fade',0],['.about .fold','up',0],
     ['.cards > .kick, .cards > .ttl','up',0],['.card','up','s'],
     ['.split-l','left',0],['.feat','up','s'],
     ['.aboutx-t','left',0],['.aboutx-p','right',150],

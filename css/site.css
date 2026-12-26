@@ -371,3 +371,23 @@ html{scroll-behavior:smooth}
 .page-hero.ph-bio,.page-hero.ph-sach{padding-top:clamp(80px,10vw,150px);padding-bottom:clamp(70px,9vw,130px)}
 @media (max-width:760px){.card{padding-top:0}}
 .card p:not(.kick),.card p.q:not(.kick){margin-left:clamp(24px,3.4vw,48px);margin-right:clamp(24px,3.4vw,48px)}
+
+/* 26.12.: Slides auch am Handy und bei reduzierter Bewegung, aufklappbare Texte, Blocksatz, Kontakt-Link am Ende */
+@media (prefers-reduced-motion:reduce){.claims{display:grid}.claims h2{opacity:0;transform:none;margin-bottom:0}.claims h2.on{opacity:1}.claim-dots{display:flex}}
+.claims{touch-action:pan-y}
+.claim-dots button{position:relative}
+.claim-dots button::after{content:"";position:absolute;inset:-14px -4px}
+.fold>summary{list-style:none;cursor:pointer;position:relative}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-family:var(--sans);font-size:26px;line-height:1;color:var(--rose);transition:transform .25s}
+.fold[open]>summary::after{transform:rotate(45deg)}
+.about .fold>summary{display:flex;flex-direction:column;align-items:center;gap:10px}
+.about .fold>summary .ttl{margin:0}
+.about .fold .prose{margin-top:30px}
+.feat>div{flex:1;min-width:0}
+.feat .fold>summary{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.feat .fold>summary h3{margin:6px 0 6px}
+.feat .fold>summary::after{flex:none;margin-top:2px}
+.feat .fold p{margin-top:6px;max-width:none;text-align:justify;hyphens:auto}
+.card p:not(.kick):not(.q){text-align:justify;hyphens:auto;max-width:none}
+.totop{display:flex;flex-direction:column;align-items:center;gap:clamp(34px,4vw,54px)}
