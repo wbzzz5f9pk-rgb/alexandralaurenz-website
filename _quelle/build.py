@@ -6,17 +6,19 @@ from bs4 import BeautifulSoup
 
 BASE = "https://alexandralaurenz.com"          # Hauptadresse (international); .de leitet auf /de/ weiter (DACH)
 MAIL = "kontakt@alexandralaurenz.de"
-TODAY = datetime.date(2026, 12, 24).isoformat()
+TODAY = datetime.date(2027, 1, 1).isoformat()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-PAGES = ["index", "ueber-mich", "biografien", "sachbuecher", "leseproben", "kontakt", "impressum", "datenschutz"]
+PAGES = ["index", "ueber-mich", "biografien", "sachbuecher", "leseproben", "kontakt", "impressum", "datenschutz", "buchrichtung", "termin", "bestaetigung"]
 SLUG = {
  "de": {"index": "", "ueber-mich": "ueber-mich", "biografien": "biografien", "sachbuecher": "sachbuecher",
-        "leseproben": "leseproben", "kontakt": "kontakt", "impressum": "impressum", "datenschutz": "datenschutz"},
+        "leseproben": "leseproben", "kontakt": "kontakt", "impressum": "impressum", "datenschutz": "datenschutz",
+        "buchrichtung": "buchrichtung", "termin": "termin", "bestaetigung": "bestaetigung"},
  "en": {"index": "", "ueber-mich": "about", "biografien": "biographies", "sachbuecher": "nonfiction",
-        "leseproben": "writing-samples", "kontakt": "contact", "impressum": "legal-notice", "datenschutz": "privacy"},
+        "leseproben": "writing-samples", "kontakt": "contact", "impressum": "legal-notice", "datenschutz": "privacy",
+        "buchrichtung": "find-your-book-direction", "termin": "book-a-call", "bestaetigung": "confirmation"},
 }
-NOINDEX = {"impressum", "datenschutz"}
+NOINDEX = {"impressum", "datenschutz", "bestaetigung"}
 META = {
  "de": {
   "index": ("Ghostwriterin für Biografien & Sachbücher | Alexandra Laurenz",
@@ -33,6 +35,9 @@ META = {
             "Erzähl mir von deiner Buchidee. Das erste Kennenlerngespräch am Telefon ist kostenlos und unverbindlich."),
   "impressum": ("Impressum | Alexandra Laurenz", "Impressum der Website von Alexandra Laurenz, Autorin und Ghostwriterin."),
   "datenschutz": ("Datenschutzerklärung | Alexandra Laurenz", "Datenschutzerklärung der Website von Alexandra Laurenz."),
+  "buchrichtung": ("Welches Buch steckt in dir? Kurzer Fragebogen | Alexandra Laurenz", "Sieben kurze Fragen zeigen dir, in welche Richtung dein Buch gehen kann: Biografie, Ratgeber, Briefe oder etwas ganz anderes."),
+  "termin": ("Kostenloses Probegespräch buchen | Alexandra Laurenz", "Such dir einen freien Termin für ein kostenloses Gespräch von 15 Minuten über dein Buch aus. Alle Zeiten in deutscher Zeit."),
+  "bestaetigung": ("Bestätigung | Alexandra Laurenz", "Bestätigung von E-Mail-Adresse, Termin oder Abmeldung."),
  },
  "en": {
   "index": ("Biography & Nonfiction Ghostwriter | Alexandra Laurenz",
@@ -49,12 +54,17 @@ META = {
             "Tell me about your book idea. The first introductory call is free and without obligation."),
   "impressum": ("Legal Notice | Alexandra Laurenz", "Legal notice for the website of Alexandra Laurenz, author and ghostwriter."),
   "datenschutz": ("Privacy Policy | Alexandra Laurenz", "Privacy policy for the website of Alexandra Laurenz."),
+  "buchrichtung": ("Find the Direction of Your Book | Alexandra Laurenz", "Seven short questions show you where your book could go: a memoir, a guide, a book of letters or something else entirely."),
+  "termin": ("Book a Free Introductory Call | Alexandra Laurenz", "Choose a free time for a 15-minute call about your book with ghostwriter Alexandra Laurenz. All times in Cancún time."),
+  "bestaetigung": ("Confirmation | Alexandra Laurenz", "Confirmation of your email address, booking or unsubscription."),
  },
 }
 CRUMB = {"de": {"index": "Startseite", "ueber-mich": "Über mich", "biografien": "Biografien", "sachbuecher": "Sachbücher",
-                "leseproben": "Leseproben", "kontakt": "Kontakt", "impressum": "Impressum", "datenschutz": "Datenschutz"},
+                "leseproben": "Leseproben", "kontakt": "Kontakt", "impressum": "Impressum", "datenschutz": "Datenschutz",
+                "buchrichtung": "Buchrichtung", "termin": "Termin", "bestaetigung": "Bestätigung"},
          "en": {"index": "Home", "ueber-mich": "About", "biografien": "Biographies", "sachbuecher": "Nonfiction",
-                "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy"}}
+                "leseproben": "Writing samples", "kontakt": "Contact", "impressum": "Legal notice", "datenschutz": "Privacy",
+                "buchrichtung": "Book direction", "termin": "Book a call", "bestaetigung": "Confirmation"}}
 ATTR_EN = {"Gebundenes Buch mit Lesebändchen auf einem Holztisch": "Hardcover book with a ribbon marker on a wooden table", "Hände halten ein altes Fotoalbum mit Familienfotos": "Hands holding an old album of family photographs", "Biografien in einem Bücherregal": "Biographies on a bookshelf", "Porträt von Alexandra Laurenz, Schwarz-Weiß": "Alexandra Laurenz, author and ghostwriter, black-and-white portrait",
            "Alexandra Laurenz mit Notizbuch in einem Café-Garten": "Alexandra Laurenz, author and ghostwriter, holding a notebook in a café garden",
            "Fußnavigation": "Footer navigation", "Sprache / Language": "Language", "Angebot": "Services",
@@ -218,7 +228,7 @@ def build(out, preview):
     # alexandralaurenz.de wird bei STRATO auf https://alexandralaurenz.com/de/ umgeleitet. In der Vorschau steht vorn die deutsche Fassung.
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(render("de" if preview else "en", "index", "root", preview, search_note=note if preview else None))
     if not preview:
-        for key in PAGES[1:]:   # alte Adressen aus der Entwurfsphase führen auf die neuen
+        for key in PAGES[1:8]:   # alte Adressen aus der Entwurfsphase führen auf die neuen
             open(os.path.join(out, key + ".html"), "w", encoding="utf-8").write(stub(rel("de", key, "root", False), public_url("de", key)))
         open(os.path.join(out, "CNAME"), "w").write("alexandralaurenz.com\n")   # eigene Adresse für GitHub Pages
         open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

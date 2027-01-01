@@ -1,0 +1,13 @@
+{
+  // Der Server für Kalender, E-Mails und Verwaltung. Geheime Werte stehen NICHT hier, sondern im Cloudflare-Konto.
+  "name": "alexandralaurenz-buchung",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "d1_databases": [{ "binding": "DB" }],
+  "triggers": { "crons": ["7 * * * *"] },
+  "vars": {
+    "SITE_URL": "https://alexandralaurenz.com",
+    "ABSENDER": "kontakt@alexandralaurenz.de"
+  }
+}
