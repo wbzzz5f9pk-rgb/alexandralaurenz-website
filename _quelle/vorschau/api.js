@@ -9,7 +9,9 @@ function zeigeMail(m){
   const kopf=document.createElement("div"); kopf.style.cssText="position:sticky;top:0;background:#2e2e2e;color:#f7f1e7;padding:14px 20px;display:flex;justify-content:space-between;gap:16px;align-items:center";
   const t=document.createElement("span"); t.textContent=(de?"Vorschau der E-Mail: ":"Email preview: ")+m.subject;
   const b=document.createElement("button"); b.textContent=de?"Schließen":"Close"; b.className="knopf hell"; b.style.padding="7px 18px"; b.onclick=()=>d.close(); kopf.append(t,b);
-  const i=document.createElement("div"); i.append(...new DOMParser().parseFromString(m.html,"text/html").body.childNodes); d.append(kopf,i); d.addEventListener("close",()=>d.remove()); document.body.append(d); d.showModal();
+  const i=document.createElement("div"); i.append(...new DOMParser().parseFromString(m.html,"text/html").body.childNodes); d.append(kopf,i);
+  // In der Vorschau kommen Angaben hinter # nicht immer an, deshalb zusätzlich merken (siehe seiten.mjs).
+  i.addEventListener("click",e=>{const a=e.target.closest("a");if(a) try{sessionStorage.setItem("v-marke",a.getAttribute("href").split("#")[1]||"")}catch(x){}}); d.addEventListener("close",()=>d.remove()); document.body.append(d); d.showModal();
 }
 export const holeSlots=async l=>({zone:ZONE[l],slots:frei(l)});
 export async function sende(was,x){
