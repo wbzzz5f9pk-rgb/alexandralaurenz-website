@@ -75,12 +75,25 @@ export function mailAbsage(lang,b,{termin}){
   const k=de?"Neuen Termin aussuchen":"Choose a new time";
   return rahmen(lang,s,P(esc(a))+P(esc(t))+K(k,termin),`${a}\n\n${t}\n${termin}`);
 }
+export function mailAnfrage(lang,b){
+  const de=lang!=="en", z=`${zeitText(b.start,lang)} (${zoneText(lang)})`, s=de?"Deine Terminanfrage ist angekommen":"I have received your request";
+  const a=de?`Hallo ${b.name},`:`Hello ${b.name},`, t=de?"danke für deine Anfrage. Du wünschst dir diese Zeit:":"thank you for your request. This is the time you would like:";
+  const c=de?"Ich schaue, ob es bei mir passt, und melde mich per E-Mail bei dir. Der Termin gilt erst, wenn ich ihn bestätigt habe.":"I will check whether it works for me and get back to you by email. The call is only booked once I have confirmed it.";
+  return rahmen(lang,s,P(esc(a))+P(t)+P(`<strong style="font-size:19px;color:${GRUEN}">${esc(z)}</strong>`)+P(c),`${a}\n\n${t}\n${z}\n\n${c}`);
+}
+export function mailAnfrageNein(lang,b,{termin}){
+  const de=lang!=="en", z=`${zeitText(b.start,lang)} (${zoneText(lang)})`, s=de?"Deine Wunschzeit klappt leider nicht":"Your preferred time does not work, sorry";
+  const a=de?`Hallo ${b.name},`:`Hello ${b.name},`, t=de?`deine Wunschzeit ${z} passt bei mir leider nicht. Vielleicht findest du hier eine andere, oder du schickst mir einen neuen Vorschlag:`:`I'm afraid your preferred time, ${z}, does not work for me. Perhaps you will find another one here, or you can send me a new suggestion:`, k=de?"Andere Zeit aussuchen":"Choose another time";
+  return rahmen(lang,s,P(esc(a))+P(esc(t))+K(k,termin),`${a}\n\n${t}\n${termin}`);
+}
 // Nachricht an Alex selbst.
-export function mailAnAlex(art,b,{richtung}={}){
+export function mailAnAlex(art,b,{richtung,verwaltung}={}){
   const z=`${zeitText(b.start,"de")} deutsche Zeit`, c=`${zeitText(b.start,"de","America/Cancun")} Cancún-Zeit`;
   const zeilen=[z,c,`Name: ${b.name}`,`E-Mail: ${b.email}`,b.mode==="phone"?`Telefon: ${b.phone}`:"Per Video",`Sprache: ${b.lang==="en"?"Englisch":"Deutsch"}`];
   if(richtung) zeilen.push(`Buchrichtung aus dem Fragebogen: ${richtung}`);
-  const s=`${art==="neu"?"Neues Probegespräch":"Abgesagt"}: ${b.name}, ${zeitText(b.start,"de")}`;
+  if(b.nachricht) zeilen.push(`Nachricht: ${b.nachricht}`);
+  if(verwaltung) zeilen.push(`Annehmen oder ablehnen: ${verwaltung}`);
+  const s=`${{neu:"Neues Probegespräch",anfrage:"Anfrage für eine Wunschzeit"}[art]||"Abgesagt"}: ${b.name}, ${zeitText(b.start,"de")}`;
   return {subject:s,html:`<div style="font:16px/1.6 Helvetica,Arial,sans-serif">${zeilen.map(x=>esc(x)).join("<br>")}</div>`,text:zeilen.join("\n")};
 }
 export function ics(b,lang,{video}={}){

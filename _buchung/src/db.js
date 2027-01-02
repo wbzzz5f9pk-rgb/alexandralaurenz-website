@@ -6,6 +6,7 @@ const SCHEMA=[
 `CREATE TABLE IF NOT EXISTS termine(id TEXT PRIMARY KEY,start INTEGER NOT NULL,lang TEXT NOT NULL,name TEXT NOT NULL,email TEXT NOT NULL,mode TEXT NOT NULL,phone TEXT,kontakt TEXT,status TEXT NOT NULL DEFAULT 'gebucht',created INTEGER NOT NULL)`,
 // Ein Zeitpunkt kann nur einmal gebucht sein, egal aus welchem Kalender.
 `CREATE UNIQUE INDEX IF NOT EXISTS ein_termin ON termine(start) WHERE status='gebucht'`,
+`CREATE TABLE IF NOT EXISTS anfragen(id TEXT PRIMARY KEY,start INTEGER NOT NULL,lang TEXT NOT NULL,name TEXT NOT NULL,email TEXT NOT NULL,mode TEXT NOT NULL,phone TEXT,nachricht TEXT,created INTEGER NOT NULL)`,
 `CREATE TABLE IF NOT EXISTS sperren(id TEXT PRIMARY KEY,von INTEGER NOT NULL,bis INTEGER NOT NULL,notiz TEXT)`,
 `CREATE TABLE IF NOT EXISTS einstellungen(k TEXT PRIMARY KEY,v TEXT NOT NULL)`,
 `CREATE TABLE IF NOT EXISTS zugriffe(k TEXT NOT NULL,am INTEGER NOT NULL)`,

@@ -29,12 +29,12 @@ function ergebnis(fokus){
   app.innerHTML=`<p class="fb-zahl">${T("Dein Ergebnis","Your result")}</p><h2 class="fb-form" tabindex="-1" id="fb-f">${esc(h.t[i])}</h2><p class="fb-kurz">${esc(h.d[i])}</p>
   <p class="fb-auch">${T("Auch denkbar:","Also possible:")} ${top.slice(1).map(t=>`<b>${esc(FORMEN[t.k].t[i])}</b>`).join(T(" und "," and "))}</p>
   <div class="fb-lang"><div class="fb-grau">${AUSBLICK.map(([t,d])=>`<h3>${t}</h3><p>${d}</p>`).join("")}</div>
-  <form class="fb-mail" novalidate><h3>${T("Lies die lange Fassung","Read the long version")}</h3>
-   <p>${T("Ich schicke sie dir per E-Mail, zusammen mit dem Link zu deinem kostenlosen Probegespräch.","I will send it to you by email, together with the link to your free introductory call.")}</p>
+  <form class="fb-mail" novalidate><h3>${T("Hol dir dein ganzes Ergebnis per E-Mail","Get your full result via email")}</h3>
+   <p>${T("Oben siehst du, was noch darin steht. Dazu bekommst du den Link zu deinem kostenlosen Probegespräch.","Above you can see what else is in it. It comes with the link to your free introductory call.")}</p>
    <label for="fb-e">${T("Deine E-Mail-Adresse","Your email address")}</label><input id="fb-e" type="email" name="email" autocomplete="email" maxlength="200" required aria-describedby="fb-m">
    <input class="fb-leer" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    ${NEWSLETTER==="knoepfe"?`<p class="fb-klein">${ZUSTIMMUNG.replace(/^(Ja, schick|Yes, send)/,T("Mit Newsletter: Schick","With newsletter: Send"))}</p><div class="fb-zwei"><button class="knopf hell" value="ja">${T("Ergebnis und Newsletter","Result and newsletter")}</button><button class="knopf rand" value="nein">${T("Nur das Ergebnis","Just the result")}</button></div>`
-   :`<label class="fb-haken"><input type="checkbox" name="nl"><span>${ZUSTIMMUNG}</span></label><button class="knopf hell">${T("Lange Fassung schicken","Send me the long version")}</button>`}
+   :`<label class="fb-haken"><input type="checkbox" name="nl"><span>${ZUSTIMMUNG}</span></label><button class="knopf hell">${T("Ganzes Ergebnis schicken","Send me my full result")}</button>`}
    <p class="fb-meldung" id="fb-m" role="alert"></p>
    <p class="fb-klein">${T("Du kannst dich jederzeit abmelden. Wie ich mit deinen Daten umgehe, steht in der","You can unsubscribe at any time. How I handle your data is explained in the")} <a href="${datenschutz}">${T("Datenschutzerklärung","privacy policy")}</a>.</p></form></div>
   <div class="fb-nav"><button type="button" class="fb-zurueck" data-zurueck>${T("Zurück","Back")}</button><button type="button" class="fb-zurueck" data-neu>${T("Neu beginnen","Start over")}</button></div>`;
@@ -67,4 +67,7 @@ app.addEventListener("submit",async e=>{
     f.querySelector("h3").focus();
   }catch(err){m.textContent=meldung(err);ks.forEach(k=>k.disabled=false)}
 });
-zeige(false);
+const start=document.getElementById("start"), einleitung=document.getElementById("einleitung");
+const oeffne=f=>{einleitung.hidden=true;app.hidden=false;zeige(f)};
+start.addEventListener("click",()=>oeffne(true));
+if(z.schritt>0) oeffne(false); // angefangen: dort weitermachen

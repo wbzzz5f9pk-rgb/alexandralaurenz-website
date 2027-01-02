@@ -1,6 +1,6 @@
 // Nur für die Vorschau: ersetzt js/api.js. Es wird nichts verschickt und nichts gespeichert, die E-Mails erscheinen im Fenster.
-import {freieSlots,ZONE} from "../../_buchung/src/slots.js";
-import {mailBestaetigen,mailErgebnis,mailTermin} from "../../_buchung/src/mails.js";
+import {freieSlots,ortszeit,ZONE} from "../../_buchung/src/slots.js";
+import {mailAnfrage,mailBestaetigen,mailErgebnis,mailTermin} from "../../_buchung/src/mails.js";
 const de=document.documentElement.lang!=="en", S=de?{t:"termin.html",a:"bestaetigung.html"}:{t:"book-a-call.html",a:"confirmation.html"};
 const lies=(k,x)=>{try{return JSON.parse(sessionStorage.getItem(k))??x}catch(e){return x}}, merke=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const frei=l=>freieSlots(l,{belegt:lies("v-belegt",[])});
@@ -22,8 +22,12 @@ export async function sende(was,x){
     spaeter(mailErgebnis(l,{antworten:x.antworten,termin:S.t+"#t=demo",ab:S.a+"#a=abmelden&t=demo"}));return {weg:"verschickt"}
   }
   if(was==="bestaetigen"){const a=lies("v-antworten");if(a) spaeter(mailErgebnis(l,{antworten:a,termin:S.t+"#t=demo",ab:S.a+"#a=abmelden&t=demo",newsletter:true}))}
-  if(was==="buchen"){
+  if(was==="buchen"||was==="anfrage"){
     if(!x.name.trim()) throw new Error("name"); if(!/^\S+@\S+\.\S{2,}$/.test(x.email)) throw new Error("email"); if(x.mode==="phone"&&!/^\+?[\d\s()/.-]{7,25}$/.test(x.phone)) throw new Error("telefon");
+    if(was==="anfrage"){
+      const start=ortszeit(...`${x.datum}-${x.uhrzeit}`.split(/[-:]/).map(Number),ZONE[l]); if(!(start>Date.now()+72e5)) throw new Error("wunschzeit");
+      spaeter(mailAnfrage(l,{...x,start}));return {mail:true};
+    }
     if(!frei(l).includes(x.start)) throw new Error("belegt");
     merke("v-belegt",[...lies("v-belegt",[]),x.start]); merke("v-termin",x.start);
     spaeter(mailTermin(l,{...x,lang:l},{absage:S.a+"#a=absagen&t=demo"}));

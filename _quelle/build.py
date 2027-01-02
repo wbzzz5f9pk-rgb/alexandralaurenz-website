@@ -54,7 +54,7 @@ META = {
             "Tell me about your book idea. The first introductory call is free and without obligation."),
   "impressum": ("Legal Notice | Alexandra Laurenz", "Legal notice for the website of Alexandra Laurenz, author and ghostwriter."),
   "datenschutz": ("Privacy Policy | Alexandra Laurenz", "Privacy policy for the website of Alexandra Laurenz."),
-  "buchrichtung": ("Find the Direction of Your Book | Alexandra Laurenz", "Seven short questions show you where your book could go: a memoir, a guide, a book of letters or something else entirely."),
+  "buchrichtung": ("Find Your Book Direction | Alexandra Laurenz", "Seven short questions show you where your book could go: a memoir, a guide, a book of letters or something else entirely."),
   "termin": ("Book a Free Introductory Call | Alexandra Laurenz", "Choose a free time for a 15-minute call about your book with ghostwriter Alexandra Laurenz. All times in Cancún time."),
   "bestaetigung": ("Confirmation | Alexandra Laurenz", "Confirmation of your email address, booking or unsubscription."),
  },

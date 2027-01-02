@@ -1,11 +1,9 @@
 // Freie Termine. Zwei Kalender mit eigener Ortszeit, aber gemeinsamen Buchungen: Alles wird in UTC verglichen.
 export const ZONE={de:"Europe/Berlin",en:"America/Cancun"};
-export const DAUER=15, RASTER=30, VORLAUF_H=12, TAGE=28;
-// Wochentage 1=Montag … 7=Sonntag. Startwerte, in der Verwaltung änderbar.
-export const STANDARD={
-  de:{2:[["16:00","19:00"]],3:[["16:00","19:00"]],4:[["16:00","19:00"]]},
-  en:{2:[["10:00","13:00"]],3:[["10:00","13:00"]],4:[["10:00","13:00"]]}
-};
+export const DAUER=15, RASTER=15, VORLAUF_H=12, TAGE=28;
+// Wochentage 1=Montag … 7=Sonntag. Startwerte, in der Verwaltung änderbar. 16 bis 19 Uhr deutsche Winterzeit = 10 bis 13 Uhr in Cancún.
+const jedenTag=w=>Object.fromEntries([1,2,3,4,5,6,7].map(t=>[t,[w]]));
+export const STANDARD={de:jedenTag(["16:00","19:00"]),en:jedenTag(["10:00","13:00"])};
 const MIN=60000, fmt={};
 function teile(ms,zone){
   const f=fmt[zone]||(fmt[zone]=new Intl.DateTimeFormat("en-CA",{timeZone:zone,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}));
@@ -40,7 +38,7 @@ export function leseFenster(text){
     const m=/^(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})$/.exec(teil);
     if(!m) throw new Error(`„${teil}“ verstehe ich nicht. Bitte so schreiben: 16:00-19:00`);
     const [,a,b,c,d]=m.map(Number), von=a*60+b, bis=c*60+d;
-    if(b%30||d%30||bis>1440||d>59||von+DAUER>bis) throw new Error(`„${teil}“ geht nicht. Bitte volle oder halbe Stunden, und das Ende nach dem Anfang.`);
+    if(b%15||d%15||bis>1440||d>59||von+DAUER>bis) throw new Error(`„${teil}“ geht nicht. Bitte nur volle Viertelstunden, und das Ende nach dem Anfang.`);
     const f=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
     out.push([f(von),f(bis)]);
   }

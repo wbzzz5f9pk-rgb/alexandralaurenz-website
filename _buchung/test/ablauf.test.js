@@ -66,10 +66,28 @@ test("ungültige Eingaben und Bremse",async()=>{
   assert.equal((await w.ruf("anfordern",{website:"x"})).s,200);
 });
 test("Testbetrieb schickt nur an die Testadresse",async()=>{const w=welt({TEST_EMPFAENGER:"test@x.de"}); await anf(w,"kunde@b.de",false); assert.equal(w.mails()[0].to[0].email,"test@x.de")});
+test("jeden Tag 10 bis 13 Uhr in Cancún, alle 15 Minuten",()=>{
+  const f=freieSlots("en",{jetzt:Date.UTC(2027,0,4,0)}).slice(0,84), z=f.map(s=>new Date(s-5*36e5).toISOString()); // 4.1. beginnt in Cancún um 5 Uhr UTC
+  const tage=new Map(); for(const x of z) tage.set(x.slice(0,10),[...(tage.get(x.slice(0,10))||[]),x.slice(11,16)]);
+  assert.equal(tage.size,7); for(const t of tage.values()){assert.equal(t.length,12);assert.equal(t[0],"10:00");assert.equal(t[1],"10:15");assert.equal(t.at(-1),"12:45")}
+});
+test("Wunschzeit: anfragen, annehmen, ablehnen",async()=>{
+  const w=welt(), v=(p,o)=>worker.fetch(new Request("https://api.test/verwaltung"+p,{redirect:"manual",...o}),w.env), f=x=>({method:"POST",body:new URLSearchParams(x)});
+  const c=(await v("/anmelden",f({passwort:"geheimgeheim"}))).headers.get("set-cookie").split(";")[0], tu=(was,id)=>v("/"+was,{...f({id}),headers:{cookie:c}});
+  const datum=new Date(Date.now()+5*TAG).toISOString().slice(0,10), g={lang:"en",datum,uhrzeit:"18:30",name:"Eve",email:"e@b.com",mode:"video",nachricht:"<b>Hi</b>"};
+  for(const x of [{datum:"2020-01-01"},{datum:"x"},{uhrzeit:"18:31"},{uhrzeit:""},{datum:"2099-01-01"}]) assert.equal((await w.ruf("anfrage",{...g,...x})).s,400);
+  assert.equal((await w.ruf("anfrage",{...g,email:"x"})).s,400); assert.equal(w.post.length,0);
+  assert.equal((await w.ruf("anfrage",g)).s,200); const [k,a]=w.mails(); assert.match(k.textContent,/18:30 \(Cancún time\)/); assert.equal(a.to[0].email,"alex@site.test"); assert.equal(a.replyTo.email,"e@b.com"); assert.doesNotMatch(a.htmlContent,/<b>Hi/);
+  const zeile=()=>w.env.DB.roh.prepare("SELECT id FROM anfragen").get(); assert.match(await(await v("",{headers:{cookie:c}})).text(),/&lt;b&gt;Hi/);
+  assert.match(await(await v("/angenommen",f({id:zeile().id}))).text(),/Passwort/); assert.ok(zeile());
+  assert.equal((await tu("angenommen",zeile().id)).status,303); assert.equal(zeile(),undefined); assert.equal(w.env.DB.roh.prepare("SELECT count(*) n FROM termine").get().n,1); assert.ok(w.mails().at(-1).attachment);
+  await w.ruf("anfrage",g); const n=w.mails().length; assert.equal((await tu("angenommen",zeile().id)).status,400); assert.equal(w.mails().length,n); // schon vergeben
+  assert.equal((await tu("abgelehnt",zeile().id)).status,303); assert.equal(zeile(),undefined); assert.match(w.mails().at(-1).textContent,/book-a-call/);
+});
 test("Zeitzonen und Umstellung",()=>{
   assert.equal(ortszeit(2027,1,5,16,0,"Europe/Berlin"),Date.UTC(2027,0,5,15)); assert.equal(ortszeit(2027,7,6,16,0,"Europe/Berlin"),Date.UTC(2027,6,6,14));
   assert.equal(ortszeit(2027,7,6,10,0,"America/Cancun"),Date.UTC(2027,6,6,15)); assert.equal(ortszeit(2027,3,28,2,30,"Europe/Berlin"),null);
-  const j=Date.UTC(2027,2,26,0), f=freieSlots("de",{jetzt:j,fenster:{de:{5:[["16:00","17:00"]]}}}); assert.deepEqual(f.slice(0,3).map(x=>new Date(x).toISOString().slice(0,16)),["2027-03-26T15:00","2027-03-26T15:30","2027-04-02T14:00"]);
+  const j=Date.UTC(2027,2,26,0), f=freieSlots("de",{jetzt:j,fenster:{de:{5:[["16:00","17:00"]]}}}); assert.deepEqual(f.slice(0,3).map(x=>new Date(x).toISOString().slice(0,16)),["2027-03-26T15:00","2027-03-26T15:15","2027-03-26T15:30"]);
   assert.equal(freieSlots("de",{jetzt:j,fenster:{de:{5:[["16:00","17:00"]]}},sperren:[{von:f[0]+6e5,bis:f[0]+7e5}]}).includes(f[0]),false);
   assert.deepEqual(leseFenster("9:00-10:30, 16.00 - 24:00"),[["09:00","10:30"],["16:00","24:00"]]); for(const x of ["abc","10:00-9:00","10:10-11:00"]) assert.throws(()=>leseFenster(x));
 });

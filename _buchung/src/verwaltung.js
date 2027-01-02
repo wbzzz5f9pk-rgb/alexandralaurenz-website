@@ -23,9 +23,9 @@ input,select,button{font:inherit;color:inherit;padding:9px 11px;border:1px solid
 .breit{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #e3d9cc;white-space:nowrap}small{color:#7a675a}</style></head><body><main>${inhalt}</main></body></html>`,
  {status,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-frame-options":"DENY","referrer-policy":"same-origin","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",...kopf}});
 const weiter=(url,kopf={})=>new Response(null,{status:303,headers:{location:url,...kopf}});
-const MELDUNG={zeiten:"Deine Zeiten sind gespeichert.",sperre:"Die Sperrzeit ist eingetragen.",frei:"Die Sperrzeit ist gelöscht.",abgesagt:"Der Termin ist abgesagt, und die Person hat eine E-Mail bekommen.",geloescht:"Die Person ist aus dieser Liste gelöscht."};
+const MELDUNG={zeiten:"Deine Zeiten sind gespeichert.",sperre:"Die Sperrzeit ist eingetragen.",frei:"Die Sperrzeit ist gelöscht.",angenommen:"Der Termin steht, und die Person hat eine Bestätigung bekommen.",abgelehnt:"Die Person hat eine E-Mail mit dem Link zum Kalender bekommen.",abgesagt:"Der Termin ist abgesagt, und die Person hat eine E-Mail bekommen.",geloescht:"Die Person ist aus dieser Liste gelöscht."};
 
-export async function verwaltung(req,env,d,{alexSagtAb,kalenderDaten,bremse}){
+export async function verwaltung(req,env,d,{alexSagtAb,entscheideAnfrage,kalenderDaten,bremse}){
   const url=new URL(req.url), pw=env.VERWALTUNG_PASSWORT;
   if(!pw||pw.length<10) return seite("<h1>Noch nicht eingerichtet</h1><p>In Cloudflare fehlt das Passwort VERWALTUNG_PASSWORT (mindestens 10 Zeichen).</p>",503);
   const form=req.method==="POST"?await req.formData().catch(()=>new FormData()):null;
@@ -56,12 +56,14 @@ export async function verwaltung(req,env,d,{alexSagtAb,kalenderDaten,bremse}){
       await d.los("INSERT INTO sperren(id,von,bis,notiz) VALUES(?,?,?,?)",crypto.randomUUID(),von,bis,String(form.get("notiz")||"").slice(0,80));
     }else if(was==="frei") await d.los("DELETE FROM sperren WHERE id=?",id);
     else if(was==="abgesagt") await alexSagtAb(env,d,id);
+    else if(was==="angenommen"||was==="abgelehnt") await entscheideAnfrage(env,d,id,was==="angenommen");
     else if(was==="geloescht") await d.los("DELETE FROM kontakte WHERE id=? AND brevo_am IS NULL",id);
     else if(was==="abmelden") return weiter("/verwaltung",{"set-cookie":"sitzung=; Path=/verwaltung; Max-Age=0; HttpOnly; Secure; SameSite=Strict"});
     if(MELDUNG[was]) return weiter("/verwaltung?ok="+was);
   }catch(e){fehler=e.message}
   const jetzt=Date.now(), {fenster}=await kalenderDaten(d);
   const termine=await d.alle("SELECT * FROM termine WHERE status='gebucht' AND start>? ORDER BY start",jetzt-36e5);
+  const anfragen=await d.alle("SELECT * FROM anfragen ORDER BY start");
   const sperren=await d.alle("SELECT * FROM sperren WHERE bis>? ORDER BY von",jetzt);
   const kontakte=await d.alle("SELECT * FROM kontakte ORDER BY angelegt DESC LIMIT 500");
   const stand=k=>k.abgemeldet_am?"abgemeldet":k.newsletter_bestaetigt?"Newsletter":k.newsletter_angefragt?"wartet auf Bestätigung":"ohne Newsletter";
@@ -75,7 +77,8 @@ export async function verwaltung(req,env,d,{alexSagtAb,kalenderDaten,bremse}){
   return seite(`<h1>Verwaltung</h1>${fehler?`<p class="meldung fehler">${esc(fehler)}</p>`:MELDUNG[url.searchParams.get("ok")]?`<p class="meldung">${MELDUNG[url.searchParams.get("ok")]}</p>`:""}
 ${env.TEST_EMPFAENGER?`<p class="meldung">Testbetrieb: Alle E-Mails gehen nur an ${esc(env.TEST_EMPFAENGER)}.</p>`:""}
 <h2>Gebuchte Gespräche</h2>${termine.map(b=>`<div class="karte"><div><strong>${esc(b.name)}</strong> · ${b.mode==="phone"?"Telefon "+esc(b.phone):"Video"} · ${b.lang==="en"?"Englisch":"Deutsch"}<br>${beide(b.start)}<br><small>${esc(b.email)}</small></div>${knopf("abgesagt",b.id,"Absagen und E-Mail schicken")}</div>`).join("")||"<p>Noch keine.</p>"}
-<h2>Deine freien Zeiten</h2><p>Schreib pro Tag auf, wann man dich buchen kann, zum Beispiel <b>16:00-19:00</b>. Mehrere Zeiten trennst du mit einem Komma. Jede halbe Stunde beginnt ein Gespräch von 15 Minuten. Gebuchte Zeiten verschwinden in beiden Kalendern.</p>
+<h2>Anfragen für Wunschzeiten</h2>${anfragen.map(b=>`<div class="karte"><div><strong>${esc(b.name)}</strong> · ${b.mode==="phone"?"Telefon "+esc(b.phone):"Video"} · ${b.lang==="en"?"Englisch":"Deutsch"}<br>${beide(b.start)}<br><small>${esc(b.email)}</small>${b.nachricht?`<br>„${esc(b.nachricht)}“`:""}</div><div class="reihe">${knopf("angenommen",b.id,"Annehmen")}${knopf("abgelehnt",b.id,"Ablehnen")}</div></div>`).join("")||"<p>Keine offenen Anfragen.</p>"}
+<h2>Deine freien Zeiten</h2><p>Schreib pro Tag auf, wann man dich buchen kann, zum Beispiel <b>16:00-19:00</b>. Mehrere Zeiten trennst du mit einem Komma. Alle 15 Minuten beginnt ein Gespräch von 15 Minuten. Gebuchte Zeiten verschwinden in beiden Kalendern.</p>
 <form method="post" action="/verwaltung/zeiten"><div class="zwei"><div><h3>Deutscher Kalender<br><small>deutsche Zeit</small></h3>${tage("de")}</div><div><h3>Englischer Kalender<br><small>Cancún-Zeit</small></h3>${tage("en")}</div></div><p><button>Zeiten speichern</button></p></form>
 <h2>Sperrzeiten</h2><p>Reisen, Interviews, freie Tage: In dieser Zeit ist in beiden Kalendern nichts buchbar.</p>${sperren.map(s=>`<div class="karte"><div>${esc(zeitText(s.von,"de","America/Cancun"))} bis ${esc(zeitText(s.bis,"de","America/Cancun"))} <small>Cancún</small>${s.notiz?"<br>"+esc(s.notiz):""}</div>${knopf("frei",s.id,"Löschen")}</div>`).join("")}
 <form method="post" action="/verwaltung/sperre" class="reihe"><label>Von<input type="datetime-local" name="von" required></label><label>Bis<input type="datetime-local" name="bis" required></label><label>Uhrzeit gilt für<select name="zone"><option value="en">Cancún</option><option value="de">Deutschland</option></select></label><label>Notiz<input name="notiz" maxlength="80"></label><button>Sperren</button></form>

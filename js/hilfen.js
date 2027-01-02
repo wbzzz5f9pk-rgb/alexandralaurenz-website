@@ -7,6 +7,7 @@ export const FEHLER={
   email:T("Bitte prüf deine E-Mail-Adresse.","Please check your email address."),
   name:T("Bitte trag deinen Namen ein, ohne Links.","Please enter your name, without links."),
   telefon:T("Bitte trag deine Telefonnummer mit Ländervorwahl ein.","Please enter your phone number with country code."),
+  wunschzeit:T("Bitte wähle einen Tag und eine Uhrzeit, die noch mindestens zwei Stunden entfernt ist.","Please choose a day and a time at least two hours from now."),
   belegt:T("Dieser Termin wurde gerade vergeben. Bitte such dir einen anderen aus.","This time has just been taken. Please choose another one."),
   zu_oft:T("Das waren zu viele Versuche. Bitte probier es in einer Stunde noch einmal.","That was too many attempts. Please try again in an hour."),
   link:T("Dieser Link ist abgelaufen oder ungültig.","This link has expired or is not valid."),
