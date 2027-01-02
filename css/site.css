@@ -427,3 +427,6 @@ html{scroll-behavior:smooth}
 
 .cards.tri .card-ph[src$="bio-2.webp"]{object-position:45% 50%}
 .cards.tri .card-ph[src$="bio-3.webp"]{object-position:36% 50%}
+/* Kontakt und Impressum: nur Adresse und E-Mail */
+.nur-adresse{padding:clamp(34px,4vw,60px) 0 clamp(60px,7vw,110px)}
+.nur-adresse p{font-size:18px;line-height:1.75;margin:0 0 1.4em}
